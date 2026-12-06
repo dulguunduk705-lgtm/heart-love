@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>Эгшиглэн ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #302039, #090711 75%);
+  color: white;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #ffc2d8;
+  letter-spacing: 6px;
+  font-size: 29px;
+  text-shadow: 0 0 20px #ff4081;
+  text-align: center;
+}
+
+.subtitle {
+  color: #d9a9c3;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.heart {
+  font-size: 90px;
+  margin: 30px 0;
+  animation: heartbeat 1.2s infinite;
+  filter: drop-shadow(0 0 20px #ff4081);
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+button {
+  background: linear-gradient(135deg, #bd2866, #54143e);
+  color: white;
+  border: 1px solid #ff9cbd;
+  border-radius: 30px;
+  padding: 14px 25px;
+  font-size: 15px;
+  margin: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff286c44;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.letter {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  padding: 25px 20px;
+  margin-top: 25px;
+  border-radius: 20px;
+  border: 1px solid #ff8db566;
+  background: #ffffff0b;
+  box-shadow: 0 0 30px #ff286c22;
+  animation: appear 1.5s ease;
+}
+
+.letter h2 {
+  text-align: center;
+  color: #ffb5cf;
+  margin-bottom: 25px;
+}
+
+.line {
+  color: #f8e8f0;
+  font-size: 16px;
+  line-height: 2;
+  opacity: 0;
+  animation: reveal 1.5s ease forwards;
+  overflow-wrap: anywhere;
+}
+
+@keyframes reveal {
+  to { opacity: 1; }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.star {
+  position: fixed;
+  color: white;
+  z-index: 0;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: 1; }
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  color: #bd9aaf;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>ЭГШИГЛЭН</h1>
+
+  <div class="subtitle">
+    A LETTER FROM MY HEART
+  </div>
+
+  <div class="heart">❤️</div>
+
+  <p style="color:#e9bed2">
+    Чамд зориулсан захидал...
+  </p>
+
+  <button id="openBtn" onclick="openLetter()">
+    💌 Захидлыг нээх
+  </button>
+
+  <button id="musicBtn" onclick="toggleMusic()">
+    🎹 Хөгжим тоглуулах
+  </button>
+
+  <div class="letter" id="letter">
+
+    <h2>Эгшиглэн ❤️</h2>
+
+    <div id="text"></div>
+
+    <div style="text-align:center;font-size:35px;margin-top:25px">
+      💗
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Made with love ❤️
+  </div>
+
+</div>
+
+<script>
+
+// STARS
+for (let i = 0; i < 65; i++) {
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.textContent = "✦";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (5 + Math.random() * 10) + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  document.body.appendChild(star);
+}
+
+// LETTER TEXT
+const lines = [
+  "Chamaig omno ni harj baigaagui ee naizaasaa chamaig sonsool harj baisan yag ter zorin zorin harsansaa aimar bayrlaj baigaa yagaad ch tatagdsan",
+
+  "Tegeed IG-g chini olohgui nileen udsoon. Neriig chini ch medehgui udcan. Tegeed IG-g chini oloод neriig chini medeed...",
+
+  "Odoo ch aij baigoo. Ingeed asuuchuul buruudah boluu, yah bol gesen bodold barigdaal bainga l asuudag zuilsee odor bolgon davtaal uidaaj baigaa baih.",
+
+  "Deer ni muu zurshluud geed l ooriigoo ch buren ilerhiilj chadahgui bainoo. Bolvol buh zuilee tailbarlah uyiig huleej baina."
+];
+
+function openLetter() {
+
+  const letter = document.getElementById("letter");
+  const button = document.getElementById("openBtn");
+  const text = document.getElementById("text");
+
+  letter.style.display = "block";
+  button.style.display = "none";
+
+  text.innerHTML = "";
+
+  lines.forEach(function(line, index) {
+
+    const p = document.createElement("p");
+
+    p.className = "line";
+    p.style.animationDelay = (index * 2) + "s";
+    p.textContent = line;
+
+    text.appendChild(p);
+
+  });
+
+  for (let i = 0; i < 25; i++) {
+    setTimeout(createHeart, i * 120);
+  }
+}
+
+// FLOATING HEARTS
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  const hearts = ["❤️", "💕", "💗", "💖"];
+
+  heart.className = "floating";
+  heart.textContent = hearts[
+    Math.floor(Math.random() * hearts.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(function() {
+    heart.remove();
+  }, 8500);
+
+}
+
+setInterval(createHeart, 1500);
+
+// PIANO MUSIC
+let audio = null;
+let musicTimer = null;
+let playing = false;
+let noteIndex = 0;
+
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66
+];
+
+function playNote() {
+
+  if (!audio) return;
+
+  const freq = melody[noteIndex];
+
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001, audio.currentTime);
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.09,
+    audio.currentTime + 0.08
+  );
+
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001,
+    audio.currentTime + 1.3
+  );
+
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  osc.stop(audio.currentTime + 1.4);
+
+  noteIndex = (noteIndex + 1) % melody.length;
+}
+
+// MUSIC BUTTON
+async function toggleMusic() {
+
+  const button = document.getElementById("musicBtn");
+
+  if (!audio) {
+
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      button.textContent = "Хөгжим дэмжигдэхгүй байна";
+      return;
+    }
+
+    audio = new AudioContextClass();
+
+  }
+
+  if (playing) {
+
+    clearInterval(musicTimer);
+    playing = false;
+
+    button.textContent = "🎹 Хөгжим тоглуулах";
+
+    return;
+  }
+
+  try {
+
+    await audio.resume();
+
+    playing = true;
+    noteIndex = 0;
+
+    playNote();
+
+    musicTimer = setInterval(playNote, 650);
+
+    button.textContent = "⏸ Хөгжим түр зогсоох";
+
+  } catch (error) {
+
+    playing = false;
+    button.textContent = "🎹 Дахин тоглуулах";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
